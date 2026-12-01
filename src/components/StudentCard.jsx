@@ -31,7 +31,6 @@ function StudentCard({
     <div className="student-card">
       <img src={image} alt={nom} className="student-img" />
       <h3>Fiche étudiant</h3>
-
       {enEdition ? (
         <p>
           <input

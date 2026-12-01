@@ -1,80 +1,111 @@
 import img1 from "./assets/iheb.jpg";
-import img2 from "./assets/ka7la.webp";
-import img3 from "./assets/ka7loucha.jpg";
-import image from "./assets/etudiant.avif"
+import img2 from "./assets/cho9.jpeg";
+import img3 from "./assets/morta.jpeg";
+import image4 from "./assets/rzouga.jpeg";
+
 import { useState } from "react";
-import Header from "./components/Header.jsx";
-import Navbar from "./components/Navbar.jsx";
+import Header from "./components/header.jsx";
+import Navbar from "./components/navbar.jsx";
 import StudentCard from "./components/StudentCard.jsx";
-import Footer from "./components/Footer.jsx";
+import Footer from "./components/footer.jsx";
+import StudentForm from "./components/StudentForm.jsx";
 import "./App.css";
 
 function App() {
+  // Original three students
   const [students, setStudents] = useState([
     {
       id: 1,
-      nom: "Iheb belhuichet",
+      nom: "ihebbelhuichet",
       email: "ihebbelhuichet@gmail.com",
       tel: "+216 56610766",
-      filiere: "Génie logiciel et systèmes d'information",
+      filiere: "Génie Logiciel et Systèmes d'Information",
       annee: "2026/2027",
-      groupe: "GLSI2B",
-      ville: "Mahdia",
+      groupe: "GLSI 2",
+      ville: "Munich",
       image: img1,
     },
     {
       id: 2,
-      nom: "Slim Boubaker",
-      email: "slim.boubaker@example.com",
-      tel: "+216 20 111 222",
-      filiere: "Informatique",
+      nom: "ch9chmen",
+      email: "cho9chmen@gmail.com",
+      tel: "+216 22 345 678",
+      filiere: "Génie Logiciel et Systèmes d'Information",
       annee: "2026/2027",
-      groupe: "GLSI2B",
-      ville: "Mahdia",
+      groupe: "GLSI 1",
+      ville: "ee zarda gabes ",
       image: img2,
     },
     {
       id: 3,
-      nom: "Sarra Trabelsi",
-      email: "sarra.trabelsi@example.com",
-      tel: "+216 21 333 444",
-      filiere: "Génie logiciel",
+      nom: "Mortabouzid",
+      email: "mortadhabouzid@gmail.com",
+      tel: "+216 27 567 890",
+      filiere: "Génie Logiciel et Systèmes d'Information",
       annee: "2026/2027",
-      groupe: "GLSI2B",
-      ville: "Sousse",
+      groupe: "GLSI 2",
+      ville: "9orba",
       image: img3,
     },
   ]);
 
   const [filtre, setFiltre] = useState("");
+  const [image, setImage] = useState("");
 
+  // Original add button and example student
   function ajouterEtudiant() {
     const nouvelEtudiant = {
       id: Date.now(),
-      nom: "Yassine Ben Salem",
-      email: "yassine.bensalem@gmail.com",
+      nom: "rzouga",
+      email: "rzouga@gmail.com",
       tel: "+216 44 444 444",
       filiere: "Génie logiciel et systèmes d'information",
       annee: "2026/2027",
       groupe: "GLSI1",
-      ville: "Sfax",
-      image: image,
+      ville: "lamtaa",
+      image: image4,
     };
-    setStudents([...students, nouvelEtudiant]);
+
+    setStudents((anciensEtudiants) => [
+      ...anciensEtudiants,
+      nouvelEtudiant,
+    ]);
   }
 
+  // Add a student through StudentForm with photo number 4
+  function recevoirEtudiant(nouvelEtudiant) {
+    const etudiant = {
+      ...nouvelEtudiant,
+      id: Date.now(),
+      tel: nouvelEtudiant.telephone,
+      image: image4,
+    };
+
+    setStudents((anciensEtudiants) => [
+      ...anciensEtudiants,
+      etudiant,
+    ]);
+  }
+
+  // Delete a student
   function supprimerEtudiant(id) {
-    setStudents(students.filter((student) => student.id !== id));
+    setStudents((anciensEtudiants) =>
+      anciensEtudiants.filter((student) => student.id !== id)
+    );
   }
 
+  // Modify student name
   function modifierNom(id, nouveauNom) {
-    setStudents(
-      students.map((student) =>
-        student.id === id ? { ...student, nom: nouveauNom } : student
+    setStudents((anciensEtudiants) =>
+      anciensEtudiants.map((student) =>
+        student.id === id
+          ? { ...student, nom: nouveauNom }
+          : student
       )
     );
   }
 
+  // Filter students by filiere
   const studentsFiltres = students.filter((student) =>
     student.filiere.toLowerCase().includes(filtre.toLowerCase())
   );
@@ -84,6 +115,8 @@ function App() {
       <Header />
       <Navbar />
 
+      <StudentForm onAjouterEtudiant={recevoirEtudiant} />
+
       <main className="container" id="etudiants">
         <h2 className="section-title">Liste des étudiants</h2>
 
@@ -92,7 +125,9 @@ function App() {
         </p>
 
         <div className="actions">
-          <button onClick={ajouterEtudiant}>+ Ajouter un étudiant</button>
+          <button onClick={ajouterEtudiant}>
+            + Ajouter un étudiant
+          </button>
 
           <input
             type="text"

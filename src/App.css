@@ -1,4 +1,3 @@
-```css
 :root {
   --accent: #00bcd4;
   --accent-bg: #e0f7fa;
@@ -50,7 +49,7 @@ body {
   justify-content: center;
   gap: 25px;
   padding: 15px;
-  background-color: #263238;
+  background-color: #6690a5;
 }
 
 .navbar a {
@@ -111,7 +110,7 @@ body {
   margin-bottom: 18px;
 }
 
-.student-img {
+.student-image {
   width: 160px;
   height: 160px;
   border-radius: 50%;
@@ -197,7 +196,7 @@ button:focus-visible,
 .footer {
   margin-top: auto;
   padding: 20px;
-  background-color: #263238;
+  background-color: #6690a5;
   color: white;
   text-align: center;
   font-size: 14px;
@@ -239,8 +238,21 @@ button:focus-visible,
     grid-template-columns: 1fr;
   }
 
-  .student-img {
+  .student-image {
     width: 140px;
     height: 140px;
   }
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.student-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
 }

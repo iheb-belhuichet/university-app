@@ -1,0 +1,82 @@
+.Student_form {
+  max-width: 480px;
+  margin: 25px auto;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.Student_form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1f2937;
+  font-size: 1.5rem;
+}
+
+.Student_form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.Student_form label {
+  font-weight: 600;
+  color: #7f1d1d; /* Rappel discret de la teinte des labels de ta maquette */
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.Student_form input[type="text"],
+.Student_form input[type="email"],
+.Student_form input[type="tel"],
+.Student_form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background-color: #f8fafc;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.Student_form input:focus,
+.Student_form select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.Student_form input[type="file"] {
+  padding: 8px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.Student_form button[type="submit"] {
+  margin-top: 10px;
+  padding: 11px 16px;
+  background-color: #d97706;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.Student_form button[type="submit"]:hover {
+  background-color: #b45309;
+}
+
+.Student_form button[type="submit"]:active {
+  transform: scale(0.99);
+}
